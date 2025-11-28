@@ -13,19 +13,28 @@ const App = () => {
     'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when dianosing patients.',
     'The only way to go fast, is to go well.'
   ]
-   
+
   const [selected, setSelected] = useState(0)
+  const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
 
   const handleSelectedClick = () => {
     const selected = Math.floor(Math.random() * anecdotes.length)
-    console.log(selected)
     setSelected(selected)
-   }
+  }
+
+  const handleVoteClick = () => {
+    // voting logic to be implemented
+    const newVotes = [...votes]
+    newVotes[selected] += 1
+    console.log('vote button clicked', selected, newVotes)
+    setVotes(newVotes)
+  }
 
   return (
     <div>
       {anecdotes[selected]}
       <div>
+        <Button onClick={handleVoteClick} text="vote" />
         <Button onClick={handleSelectedClick} text="next anecdote" />
       </div>
     </div>
