@@ -17,7 +17,9 @@ const App = () => {
   const [selected, setSelected] = useState(0)
 
   const handleSelectedClick = () => {
-    setSelected(selected + 1)
+    const selected = Math.floor(Math.random() * anecdotes.length)
+    console.log(selected)
+    setSelected(selected)
    }
 
   return (
