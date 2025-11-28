@@ -1,4 +1,27 @@
+import './App.css';
 import { useState } from 'react'
+
+const TopScores = (props) => {
+  if (props.votes.every(v => v === 0)) {
+      return (
+        <div>
+          Voting has not been started yet     
+        </div>    
+      )  
+  } 
+
+  const maxValue = Math.max(...props.votes)
+  const indexOfMax = props.votes.indexOf(maxValue)
+  return (
+    <div>
+      <header className="App-header">Anecdote with most votes</header>
+      <div>
+        {props.anecdotes[indexOfMax]}
+        <div>has {props.votes[indexOfMax]} votes</div>
+      </div>
+    </div>
+  )
+}
 
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 
@@ -26,16 +49,19 @@ const App = () => {
     // voting logic to be implemented
     const newVotes = [...votes]
     newVotes[selected] += 1
-    console.log('vote button clicked', selected, newVotes)
     setVotes(newVotes)
   }
 
   return (
     <div>
+      <header className="App-header">Anecdote of the day</header>
+
       {anecdotes[selected]}
+      <div>has {votes[selected]} votes</div>
       <div>
         <Button onClick={handleVoteClick} text="vote" />
         <Button onClick={handleSelectedClick} text="next anecdote" />
+        <TopScores selected={selected} anecdotes={anecdotes} votes={votes} />
       </div>
     </div>
   )
